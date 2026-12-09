@@ -4,7 +4,6 @@ labels:
   app: rancher-monitoring-crd
 helm:
   releaseName: rancher-monitoring-crd
-  chart: rancher-monitoring-crd
-  repo: https://charts.rancher.io
+  repo: oci://registry.suse.com/rancher/catalog/rancher-monitoring-crd
   waitForJobs: true
   timeoutSeconds: 300

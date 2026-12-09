@@ -5,8 +5,7 @@ dependsOn:
         app: rancher-monitoring-crd
 helm:
   releaseName: rancher-monitoring
-  chart: rancher-monitoring
-  repo: https://charts.rancher.io
+  repo: oci://registry.suse.com/rancher/catalog/rancher-monitoring
   timeoutSeconds: 600
   values:
     grafana:
@@ -72,6 +71,42 @@ targetCustomizations:
             limits:
               cpu: "2"
               memory: 2Gi
+  - name: prometheus-medium
+    clusterSelector:
+      matchLabels:
+        persistent-prometheus: medium
+    helm:
+      values:
+        prometheus:
+          prometheusSpec:
+            retention: 14d
+            storageSpec:
+              volumeClaimTemplate:
+                spec:
+                  storageClassName: longhorn
+                  accessModes:
+                    - ReadWriteOnce
+                  resources:
+                    requests:
+                      storage: 50Gi
+  - name: prometheus-large
+    clusterSelector:
+      matchLabels:
+        persistent-prometheus: large
+    helm:
+      values:
+        prometheus:
+          prometheusSpec:
+            retention: 30d
+            storageSpec:
+              volumeClaimTemplate:
+                spec:
+                  storageClassName: longhorn
+                  accessModes:
+                    - ReadWriteOnce
+                  resources:
+                    requests:
+                      storage: 100Gi
 diff:
   comparePatches:
     - apiVersion: admissionregistration.k8s.io/v1
