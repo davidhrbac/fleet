@@ -107,6 +107,58 @@ targetCustomizations:
                   resources:
                     requests:
                       storage: 100Gi
+  - name: grafana-large-prometheus-persistent-medium
+    clusterSelector:
+      matchLabels:
+        grafana-large-prometheus-pesistent-medium: true
+    helm:
+      values:
+        grafana:
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+        prometheus:
+          prometheusSpec:
+            retention: 14d
+            storageSpec:
+              volumeClaimTemplate:
+                spec:
+                  storageClassName: longhorn
+                  accessModes:
+                    - ReadWriteOnce
+                  resources:
+                    requests:
+                      storage: 50Gi
+  - name: grafana-large-prometheus-persistent-large
+    clusterSelector:
+      matchLabels:
+        grafana-large-prometheus-pesistent-large: true
+    helm:
+      values:
+        grafana:
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+        prometheus:
+          prometheusSpec:
+            retention: 30d
+            storageSpec:
+              volumeClaimTemplate:
+                spec:
+                  storageClassName: longhorn
+                  accessModes:
+                    - ReadWriteOnce
+                  resources:
+                    requests:
+                      storage: 100Gi
 diff:
   comparePatches:
     - apiVersion: admissionregistration.k8s.io/v1
